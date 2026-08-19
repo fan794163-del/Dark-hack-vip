@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark X Injector - Pro RGB Edition</title>
+    <style>
+        /* ===== ALL ORIGINAL STYLES ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #030303;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* IFRAME FOR GAME BACKGROUND */
+        #game-frame {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 1;
+            background-color: #ffffff;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 380px;
+            background: rgba(12, 12, 12, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 0, 0.6);
+            border-radius: 18px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.2);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .top-icon {
+            background: linear-gradient(135deg, #00ff00, #009900);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 5px;
+            box-shadow: 0 0 18px rgba(0, 255, 0, 0.6);
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(0, 255, 0, 0.4); }
+            100% { box-shadow: 0 0 22px rgba(0, 255, 0, 0.8); }
+        }
+
+        .top-icon i {
+            color: black;
+            font-size: 34px;
+            font-weight: 900;
+            font-style: normal;
+        }
+
+        h1.title {
+            color: #00ff00;
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 15px;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        .social-row {
+            display: flex;
+            width: 100%;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .social-btn {
+            flex: 1;
+            border: 1px solid rgba(0, 255, 0, 0.6);
+            background: rgba(0, 255, 0, 0.08);
+            color: #00ff00;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .status {
+            font-size: 15px;
+            font-style: italic;
+            color: #e0e0e0;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-box {
+            border: 1px solid rgba(0, 255, 0, 0.5);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 18px;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .warning-box span.alert-icon {
+            color: #ff3333;
+            font-size: 26px;
+            line-height: 1;
+            text-shadow: 0 0 6px red;
+        }
+
+        .warning-text {
+            font-size: 11px;
+            line-height: 1.4;
+            color: #dddddd;
+        }
+
+        .main-btn {
+            background: linear-gradient(135deg, #ffffff, #cccccc);
+            color: black;
+            border: none;
+            padding: 12px 0;
+            width: 70%;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .main-btn:active { transform: scale(0.95); }
+        .main-btn:hover { box-shadow: 0 4px 20px rgba(255, 255, 255, 0.5); }
+
+        .instruction-list {
+            width: 100%;
+            padding-left: 20px;
+            margin-bottom: 18px;
+        }
+
+        .instruction-list li {
+            font-size: 11px;
+            color: #bbbbbb;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .footer {
+            color: #00ff00;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 5px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        }
+
+        #floating-skull {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 36px;
+            z-index: 999; 
+            cursor: grab;
+            filter: drop-shadow(0 0 8px red);
+            animation: pulse-skull 1.5s infinite alternate;
+            user-select: none;
+            touch-action: none;
+        }
+
+        #floating-skull:active { cursor: grabbing; }
+
+        @keyframes pulse-skull {
+            0% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 6px red); }
+            100% { transform: translate(-50%, -50%) scale(1.15); filter: drop-shadow(0 0 16px red); }
+        }
+
+        #madara-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            background-color: #020202;
+            border: 1.5px solid #00e5ff;
+            border-radius: 12px;
+            padding: 12px 10px 10px 10px;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+            cursor: grab;
+            animation: rgb-box-shadow 4s linear infinite;
+            touch-action: none;
+        }
+
+        #madara-box:active { cursor: grabbing; }
+
+        @keyframes rgb-box-shadow {
+            0% { box-shadow: 0 0 15px #ff0000; border-color: #ff0000; }
+            25% { box-shadow: 0 0 15px #00ff00; border-color: #00ff00; }
+            50% { box-shadow: 0 0 15px #0000ff; border-color: #0000ff; }
+            75% { box-shadow: 0 0 15px #ff00ff; border-color: #ff00ff; }
+            100% { box-shadow: 0 0 15px #ff0000; border-color: #ff0000; }
+        }
+
+        .madara-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 900;
+            font-style: italic;
+            font-family: 'Arial Black', Impact, sans-serif;
+            background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            animation: rgb-text 3s linear infinite;
+        }
+
+        @keyframes rgb-text { to { background-position: 200% center; } }
+
+        .result-frame {
+            position: relative;
+            border-top: 2px solid #ff0000;
+            border-left: 2px solid #ff0000;
+            border-bottom: 2px solid #ffffff;
+            border-right: 2px solid #ffffff;
+            border-radius: 8px;
+            padding: 16px 6px 10px 6px;
+            margin-bottom: 8px;
+            background: rgba(255, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 75px;
+            justify-content: center;
+        }
+
+        .result-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #020202;
+            padding: 0 6px;
+            font-size: 11px;
+            font-weight: bold;
+            font-family: 'Arial Black', sans-serif;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .result-badge .bracket {
+            background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgb-text 3s linear infinite;
+        }
+        .result-badge .red-txt {
+            background: linear-gradient(90deg, #ff0000, #ff4444, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgb-text 2s linear infinite;
+        }
+        .result-badge .white-txt {
+            background: linear-gradient(90deg, #ffffff, #cccccc, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgb-text 2.5s linear infinite;
+        }
+
+        /* ===== 🔥 NEW ANALYZING ANIMATION CSS ===== */
+        #analyzing-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .radar-spinner {
+            width: 25px;
+            height: 25px;
+            border: 3px solid rgba(0, 255, 255, 0.2);
+            border-top: 3px solid #00ffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 6px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .analyzing-text {
+            color: #00ffff;
+            font-size: 11px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 1px;
+            animation: glitch-text 1.5s infinite;
+        }
+
+        @keyframes glitch-text {
+            0% { opacity: 1; transform: skewX(0deg); text-shadow: 0 0 5px #00ffff; }
+            20% { opacity: 0.8; transform: skewX(-5deg); }
+            40% { opacity: 1; transform: skewX(5deg); text-shadow: -2px 0 red, 2px 0 blue; }
+            60% { opacity: 0.9; transform: skewX(0deg); text-shadow: 0 0 5px #00ffff; }
+            100% { opacity: 1; }
+        }
+
+        .pop-anim {
+            animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== DATA ROWS ===== */
+        .data-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+            width: 100%;
+        }
+        .data-row:last-child { margin-bottom: 0; }
+
+        .data-icon {
+            font-size: 15px;
+            margin-right: 6px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+
+        .data-text-red {
+            font-size: 14px;
+            font-weight: bold;
+            font-family: 'Arial Black', sans-serif;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgb-text 3s linear infinite;
+        }
+
+        .data-text-white {
+            font-size: 14px;
+            font-weight: bold;
+            font-family: 'Arial Black', sans-serif;
+            margin-left: 4px;
+            background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgb-text 3s linear infinite;
+        }
+
+        .game-period {
+            font-size: 9px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+            background: linear-gradient(90deg, #00ff00, #00ffff, #00ff00);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgb-text 3s linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        #periodValue {
+            display: inline-block;
+            min-width: 60px;
+            background: rgba(0,0,0,0.3);
+            padding: 0 4px;
+            border-radius: 3px;
+            transition: box-shadow 0.3s;
+            -webkit-text-fill-color: #ffffff;
+            cursor: text;
+        }
+
+        .game-period .period-label {
+            -webkit-text-fill-color: #00ff00;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 4px;
+            padding: 0 2px;
+            margin-bottom: 0;
+        }
+
+        .action-btn {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 10px;
+            font-weight: 900;
+            font-style: italic;
+            cursor: pointer;
+            padding: 3px 6px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            letter-spacing: 0.3px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: rgb-text 3s linear infinite;
+            flex: 1;
+            text-align: center;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .action-btn:hover { transform: scale(1.05); box-shadow: 0 0 12px rgba(255, 255, 255, 0.15); }
+        .action-btn:active { transform: scale(0.95); }
+
+        .action-exit {
+            background: linear-gradient(90deg, #ff0000, #ff4444, #ff0000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            border-color: rgba(255, 0, 0, 0.3);
+        }
+        .action-exit:hover { border-color: #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.3); }
+
+        .action-dark {
+            background: linear-gradient(90deg, #00ffff, #0088ff, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+        .action-dark:hover { border-color: #00ffff; box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); }
+
+        .action-hide {
+            background: linear-gradient(90deg, #00ff00, #88ff88, #00ff00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            border-color: rgba(0, 255, 0, 0.3);
+        }
+        .action-hide:hover { border-color: #00ff00; box-shadow: 0 0 15px rgba(0, 255, 0, 0.3); }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .server-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 6px #00ff00, 0 0 12px rgba(0,255,0,.65);
+            animation: serverDotTravel 1.8s ease-in-out infinite;
+            flex: 0 0 auto;
+        }
+
+        @keyframes serverDotTravel {
+            0%, 100% {
+                transform: translateX(-9px);
+                opacity: .45;
+            }
+            50% {
+                transform: translateX(9px);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 400px) {
+            #madara-box { width: 90%; max-width: 200px; padding: 10px 8px; }
+            .madara-title { font-size: 14px; }
+            .data-text-red, .data-text-white { font-size: 12px; }
+            .action-btn { font-size: 9px; padding: 2px 4px; }
+            .result-badge { font-size: 10px; }
+            .game-period { font-size: 8px; }
+        }
+    </style>
+</head>
+<body>
+<!-- লক স্ক্রিন ডিজাইন -->
+    <div id="lock-screen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#030303; z-index:99999; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+        <h2 style="color:#00ff00; font-family:sans-serif; margin-bottom:15px; font-size:20px;">ENTER PASSWORD</h2>
+        <input type="password" id="passInput" placeholder="Password" style="padding:10px; width:220px; border-radius:5px; border:1px solid #00ff00; background:#000; color:#fff; text-align:center; outline:none; font-size:16px;">
+        <button onclick="checkPass()" style="margin-top:15px; padding:10px 25px; background:#00ff00; color:#000; border:none; border-radius:5px; cursor:pointer; font-weight:bold;">LOGIN</button>
+        <p id="msg" style="color:#ff3333; margin-top:10px; font-size:12px;"></p>
+    </div>
+
+    <canvas id="particles"></canvas>
+    
+    <iframe id="game-frame" src="https://hgnice0.com/#/register?invitationCode=283421928122"></iframe>
+
+    <div class="container" id="home-ui">
+        <div class="top-icon"><i>i</i></div>
+        <h1 class="title">DARK X INJECTOR</h1>
+
+        <div class="social-row">
+            <a href="https://t.me/Incometrickszone" class="social-btn" target="_blank" rel="noopener noreferrer">Join Telegram</a>
+            <a href="https://www.youtube.com/@IrfanHoque-1234" class="social-btn" target="_blank" rel="noopener noreferrer"><span style="color:red">▶</span> YOUTUBE</a>
+        </div>
+
+        <div class="status"><span class="server-dot" aria-hidden="true"></span>SERVER RUNNING.</div>
+
+        <div class="warning-box">
+            <span class="alert-icon">⚠️</span>
+            <div class="warning-text">
+                Create a new account by clicking on 'Register' button, if you use this mod in your old account, then mod will not work.<br>
+                'Register' बटन पर क्लिक करके नया account बनाएं।
+            </div>
+        </div>
+
+        <ul class="instruction-list">
+            <li>create a new account by clicking on register button</li>
+            <li>after creating new account, deposit high amount</li>
+            <li>click on start button to activate Injector</li>
+            <li>Give DARK X Injector Hack Permission In setting</li>
+            <li>click on "start" button for result</li>
+        </ul>
+
+        <button class="main-btn" id="start-btn">START HACK & OPEN GAME</button>
+
+        <div class="footer">Made By @Dark</div>
+    </div>
+
+    <div id="floating-skull">🧑‍💻</div>
+
+    <div id="madara-box">
+        <div class="madara-title">MR,VIP</div>
+
+        <div class="result-frame" id="result-frame">
+            <div class="result-badge">
+                <span class="bracket">{</span>
+                <span class="red-txt">R</span><span class="white-txt">ESUL</span><span class="red-txt">T</span>
+                <span class="bracket">}</span>
+            </div>
+            
+            <div id="analyzing-state">
+                <div class="radar-spinner"></div>
+                <span class="analyzing-text">ANALYZING DATA...</span>
+            </div>
+
+            <div id="final-result-state" style="width: 100%; display: none;">
+                <div class="data-row">
+                    <span class="data-icon" id="res-icon">☣️</span>
+                    <span class="data-text-red" id="res-size">SMALL</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-icon">☢️</span>
+                    <span class="data-text-red">Number : </span>
+                    <span class="data-text-white" id="res-num"> 0 · 3</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-period" id="gamePeriodDisplay">
+            <span class="period-label">💀 Game Period :</span>
+            <span id="periodValue" contenteditable="false">Fetching...</span>
+        </div>
+
+        <div class="action-row">
+            <span class="action-btn action-exit" id="btn-exit">EXIT</span>
+            <span class="action-btn action-dark" id="btn-dark-label">DARK BACK</span>
+            <span class="action-btn action-hide" id="btn-hide">HIDE</span>
+        </div>
+    </div>
+
+    <script>
+function checkPass() {
+            var p = document.getElementById("passInput").value;
+            if (p === "MRVIP1576") {
+                document.getElementById("lock-screen").style.display = "none";
+            } else {
+                document.getElementById("msginnerText" in document.getElementById("msg") ? "innerText" : "textContent") = "Wrong Password!";
+                document.getElementById("msg").innerText = "ভুল পাসওয়ার্ড!";
+            }
+        }
+        // ============================================================
+        // 1. CONSTELLATION PARTICLES
+        // ============================================================
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        function setCanvasDimensions() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', setCanvasDimensions);
+        setCanvasDimensions();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.2 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.7;
+                this.speedY = (Math.random() - 0.5) * 0.7;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = '#00ff00';
+                ctx.shadowColor = '#00ff00';
+                ctx.shadowBlur = 4;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            const particleCount = Math.floor((canvas.width * canvas.height) / 6000);
+            for (let i = 0; i < particleCount; i++) { particlesArray.push(new Particle()); }
+        }
+        initParticles();
+
+        function connectParticles() {
+            const maxDistance = 110;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    const dx = particlesArray[a].x - particlesArray[b].x;
+                    const dy = particlesArray[a].y - particlesArray[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < maxDistance) {
+                        const opacity = 1 - (distance / maxDistance);
+                        ctx.strokeStyle = `rgba(0, 255, 0, ${opacity * 0.35})`;
+                        ctx.lineWidth = 0.9;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateConstellation() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animateConstellation);
+        }
+        animateConstellation();
+        window.addEventListener('resize', () => { setCanvasDimensions(); initParticles(); });
+
+        // ============================================================
+        // 2. UI ELEMENTS & DRAG LOGIC
+        // ============================================================
+        const startBtn = document.getElementById('start-btn');
+        const homeUi = document.getElementById('home-ui');
+        const gameFrame = document.getElementById('game-frame');
+        const skull = document.getElementById('floating-skull');
+        const madaraBox = document.getElementById('madara-box');
+        const particles = document.getElementById('particles');
+        const btnExit = document.getElementById('btn-exit');
+        const btnHide = document.getElementById('btn-hide');
+        const btnDarkLabel = document.getElementById('btn-dark-label');
+
+        startBtn.addEventListener('click', () => {
+            homeUi.style.display = 'none';
+            particles.style.display = 'none'; 
+            gameFrame.style.display = 'block';
+            skull.style.display = 'block';
+            skull.style.left = '50%';
+            skull.style.top = '20%';
+            skull.style.transform = 'translate(-50%, -50%)';
+            fetchGamePeriod();
+        });
+
+        // Skull Drag
+        let skullDrag = { active: false, startX: 0, startY: 0, origLeft: 0, origTop: 0, moved: false };
+        skull.addEventListener('mousedown', (e) => {
+            skullDrag.active = true; skullDrag.moved = false;
+            skullDrag.startX = e.clientX; skullDrag.startY = e.clientY;
+            const rect = skull.getBoundingClientRect();
+            skullDrag.origLeft = rect.left; skullDrag.origTop = rect.top;
+            skull.style.transform = 'none'; skull.style.left = rect.left + 'px'; skull.style.top = rect.top + 'px';
+            e.preventDefault();
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!skullDrag.active) return;
+            const dx = e.clientX - skullDrag.startX; const dy = e.clientY - skullDrag.startY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) { skullDrag.moved = true; }
+            if (skullDrag.moved) { skull.style.left = (skullDrag.origLeft + dx) + 'px'; skull.style.top = (skullDrag.origTop + dy) + 'px'; }
+        });
+        window.addEventListener('mouseup', () => {
+            if (skullDrag.active) {
+                if (!skullDrag.moved) {
+                    skull.style.display = 'none'; madaraBox.style.display = 'block';
+                    madaraBox.style.left = '50%'; madaraBox.style.top = '30%'; madaraBox.style.transform = 'translate(-50%, -50%)';
+                }
+                skullDrag.active = false; skullDrag.moved = false;
+            }
+        });
+
+        let skullTouch = { active: false, startX: 0, startY: 0, origLeft: 0, origTop: 0, moved: false };
+        skull.addEventListener('touchstart', (e) => {
+            const t = e.touches[0]; skullTouch.active = true; skullTouch.moved = false;
+            skullTouch.startX = t.clientX; skullTouch.startY = t.clientY;
+            const rect = skull.getBoundingClientRect();
+            skullTouch.origLeft = rect.left; skullTouch.origTop = rect.top;
+            skull.style.transform = 'none'; skull.style.left = rect.left + 'px'; skull.style.top = rect.top + 'px';
+            e.preventDefault();
+        }, { passive: false });
+        window.addEventListener('touchmove', (e) => {
+            if (!skullTouch.active) return;
+            const t = e.touches[0]; const dx = t.clientX - skullTouch.startX; const dy = t.clientY - skullTouch.startY;
+            if (Math.abs(dx) > 6 || Math.abs(dy) > 6) { skullTouch.moved = true; }
+            if (skullTouch.moved) { skull.style.left = (skullTouch.origLeft + dx) + 'px'; skull.style.top = (skullTouch.origTop + dy) + 'px'; }
+            e.preventDefault();
+        }, { passive: false });
+        window.addEventListener('touchend', () => {
+            if (skullTouch.active) {
+                if (!skullTouch.moved) {
+                    skull.style.display = 'none'; madaraBox.style.display = 'block';
+                    madaraBox.style.left = '50%'; madaraBox.style.top = '30%'; madaraBox.style.transform = 'translate(-50%, -50%)';
+                }
+                skullTouch.active = false; skullTouch.moved = false;
+            }
+        }, { passive: true });
+
+        // Buttons
+        btnHide.addEventListener('click', (e) => {
+            e.stopPropagation(); madaraBox.style.display = 'none'; skull.style.display = 'block';
+            skull.style.left = '50%'; skull.style.top = '20%'; skull.style.transform = 'translate(-50%, -50%)';
+        });
+        btnExit.addEventListener('click', (e) => {
+            e.stopPropagation(); madaraBox.style.display = 'none'; skull.style.display = 'none';
+            gameFrame.style.display = 'none'; homeUi.style.display = 'flex'; particles.style.display = 'block';
+        });
+        btnDarkLabel.addEventListener('click', (e) => { e.stopPropagation(); });
+
+        // Madara Box Drag
+        let injectorDrag = { active: false, startX: 0, startY: 0, origX: 0, origY: 0, moved: false };
+        madaraBox.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.action-btn')) return;
+            injectorDrag.active = true; injectorDrag.moved = false;
+            const rect = madaraBox.getBoundingClientRect();
+            injectorDrag.startX = e.clientX; injectorDrag.startY = e.clientY;
+            injectorDrag.origX = rect.left; injectorDrag.origY = rect.top;
+            madaraBox.style.transform = 'none'; madaraBox.style.left = rect.left + 'px'; madaraBox.style.top = rect.top + 'px';
+            madaraBox.style.cursor = 'grabbing'; e.preventDefault();
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!injectorDrag.active) return;
+            const dx = e.clientX - injectorDrag.startX; const dy = e.clientY - injectorDrag.startY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) { injectorDrag.moved = true; }
+            if (injectorDrag.moved) { madaraBox.style.left = (injectorDrag.origX + dx) + 'px'; madaraBox.style.top = (injectorDrag.origY + dy) + 'px'; }
+        });
+        window.addEventListener('mouseup', () => { if (injectorDrag.active) { injectorDrag.active = false; madaraBox.style.cursor = 'grab'; } });
+
+        let touchInjector = { active: false, startX: 0, startY: 0, origX: 0, origY: 0, moved: false };
+        madaraBox.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.action-btn')) return;
+            const t = e.touches[0]; touchInjector.active = true; touchInjector.moved = false;
+            touchInjector.startX = t.clientX; touchInjector.startY = t.clientY;
+            const rect = madaraBox.getBoundingClientRect();
+            touchInjector.origX = rect.left; touchInjector.origY = rect.top;
+            madaraBox.style.transform = 'none'; madaraBox.style.left = rect.left + 'px'; madaraBox.style.top = rect.top + 'px';
+            e.preventDefault();
+        }, { passive: false });
+        window.addEventListener('touchmove', (e) => {
+            if (!touchInjector.active) return;
+            const t = e.touches[0]; const dx = t.clientX - touchInjector.startX; const dy = t.clientY - touchInjector.startY;
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) { touchInjector.moved = true; }
+            if (touchInjector.moved) { madaraBox.style.left = (touchInjector.origX + dx) + 'px'; madaraBox.style.top = (touchInjector.origY + dy) + 'px'; }
+            e.preventDefault();
+        }, { passive: false });
+        window.addEventListener('touchend', () => { touchInjector.active = false; }, { passive: true });
+
+        // ============================================================
+        // 9. LIVE HISTORY ANALYZER (DESCRIPTIVE ONLY)
+        // ============================================================
+        const periodValueSpan = document.getElementById('periodValue');
+        const analyzingState = document.getElementById('analyzing-state');
+        const finalResultState = document.getElementById('final-result-state');
+        const resIcon = document.getElementById('res-icon');
+        const resSize = document.getElementById('res-size');
+        const resNum = document.getElementById('res-num');
+
+        const HISTORY_API = 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json';
+        const HISTORY_PROXY = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(HISTORY_API);
+        let useHistoryProxy = false;
+        let historyRows = [];
+        let lastHistoryIssue = '';
+        let historyTimer = null;
+
+        function normalizeHistory(json) {
+            const list = json?.data?.list;
+            if (!Array.isArray(list)) return [];
+            return list.map(x => ({
+                period: String(x.issueNumber ?? x.issue ?? ''),
+                number: Number.parseInt(x.number, 10),
+                raw: x
+            })).filter(x => x.period && Number.isInteger(x.number) && x.number >= 0 && x.number <= 9);
+        }
+
+        async function fetchHistory() {
+            const url = useHistoryProxy ? HISTORY_PROXY : HISTORY_API;
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json, text/plain, */*' },
+                    cache: 'no-store'
+                });
+                if (!response.ok) throw new Error('History HTTP ' + response.status);
+                return normalizeHistory(await response.json());
+            } catch (err) {
+                console.warn('History API failed:', err);
+                if (!useHistoryProxy) {
+                    useHistoryProxy = true;
+                    try {
+                        const response = await fetch(HISTORY_PROXY, { cache: 'no-store' });
+                        if (response.ok) return normalizeHistory(await response.json());
+                    } catch (_) {}
+                }
+                return [];
+            }
+        }
+
+        function renderHistorySummary(rows) {
+            if (!rows.length) {
+                periodValueSpan.textContent = 'History unavailable';
+                resIcon.textContent = '⚠️';
+                resSize.textContent = 'NO DATA';
+                resNum.textContent = ' —';
+                return;
+            }
+
+            const latest = rows[0];
+            let nextPeriod;
+            try {
+                nextPeriod = (BigInt(latest.period) + 1n).toString();
+            } catch (_) {
+                nextPeriod = String(latest.period) + ' + 1';
+            }
+
+            const key = String(nextPeriod).slice(-1);
+            const pool = rows.slice(1, 101);
+
+            // REGIME / "SENSOR" LAYER
+            // Classifies the recent sequence as a long-run, short-run,
+            // alternating, balanced, or mixed regime. This prevents one
+            // simple frequency count from dominating every decision.
+            const sizes = pool.map(r =>
+                Number(r.number) >= 5 ? 'BIG' : 'SMALL'
+            );
+
+            function runs(arr) {
+                const out = [];
+                if (!arr.length) return out;
+                let type = arr[0], len = 1;
+                for (let i = 1; i < arr.length; i++) {
+                    if (arr[i] === type) len++;
+                    else {
+                        out.push({type, len});
+                        type = arr[i];
+                        len = 1;
+                    }
+                }
+                out.push({type, len});
+                return out;
+            }
+
+            const runList = runs(sizes);
+            const currentRun = runList[0] || {type: 'NONE', len: 0};
+            const longestRun = runList.reduce(
+                (a, b) => b.len > a.len ? b : a,
+                {type: 'NONE', len: 0}
+            );
+
+            const first12 = sizes.slice(0, 12);
+            let switches = 0;
+            for (let i = 1; i < first12.length; i++) {
+                if (first12[i] !== first12[i - 1]) switches++;
+            }
+
+            const alternationRatio =
+                first12.length > 1 ? switches / (first12.length - 1) : 0;
+
+            let regime = 'MIXED';
+            if (currentRun.len >= 6) regime = 'LONG RUN';
+            else if (currentRun.len >= 3) regime = 'SHORT RUN';
+            else if (alternationRatio >= 0.72) regime = '1V1 / ALTERNATING';
+            else if (alternationRatio >= 0.48) regime = '2V2 / ROTATING';
+            else regime = 'BALANCED';
+
+            // Matching last-digit history.
+            const exact = pool.filter(
+                r => String(r.period ?? '').slice(-1) === key
+            );
+            const matched = exact.length >= 5 ? exact : pool;
+
+            const score = {BIG: 1, SMALL: 1};
+            const nums = Array.from({length: 10}, (_, n) => ({
+                n, score: 0, hits: 0, recent: 999
+            }));
+
+            // Historical matching + recency.
+            matched.forEach((r, i) => {
+                const n = Number(r.number);
+                if (!Number.isInteger(n) || n < 0 || n > 9) return;
+
+                const decay = Math.exp(-i / Math.max(18, matched.length * .55));
+                const keyBoost =
+                    String(r.period ?? '').slice(-1) === key ? 1.55 : 1;
+                const w = decay * keyBoost;
+
+                nums[n].score += w;
+                nums[n].hits++;
+                nums[n].recent = Math.min(nums[n].recent, i);
+
+                score[n >= 5 ? 'BIG' : 'SMALL'] += w;
+            });
+
+            // Multi-window sensor: 6, 12 and 30-result windows.
+            [6, 12, 30].forEach((windowSize, wi) => {
+                const slice = pool.slice(0, windowSize);
+                const weight = wi === 0 ? 1.15 : wi === 1 ? .75 : .45;
+
+                slice.forEach((r, i) => {
+                    const n = Number(r.number);
+                    if (!Number.isInteger(n)) return;
+                    const rec = 1 - (i / Math.max(slice.length, 1)) * .65;
+                    score[n >= 5 ? 'BIG' : 'SMALL'] += rec * weight;
+                });
+            });
+
+            // Transition sensor: observe what followed matching-key periods.
+            for (let i = 1; i < pool.length; i++) {
+                const sourcePeriod = String(pool[i].period ?? '');
+                const prevN = Number(pool[i].number);
+                const nextN = Number(pool[i - 1].number);
+                if (!Number.isInteger(prevN) || !Number.isInteger(nextN)) continue;
+
+                if (sourcePeriod.slice(-1) === key) {
+                    const target = nextN >= 5 ? 'BIG' : 'SMALL';
+                    score[target] += .85;
+                }
+            }
+
+            // Regime sensor adjustments. They are deliberately modest so
+            // the classifier does not simply force an opposite result.
+            if (regime === 'LONG RUN') {
+                const opposite = currentRun.type === 'BIG' ? 'SMALL' : 'BIG';
+                score[opposite] += Math.min(2.0, currentRun.len * .22);
+            } else if (regime === '1V1 / ALTERNATING') {
+                // Alternating sequences are kept near-neutral rather than
+                // pretending that alternation guarantees the next result.
+                score.BIG += .15;
+                score.SMALL += .15;
+            } else if (regime === '2V2 / ROTATING') {
+                score.BIG += .10;
+                score.SMALL += .10;
+            }
+
+            const total = score.BIG + score.SMALL;
+            const bigPct = score.BIG / total * 100;
+            const smallPct = score.SMALL / total * 100;
+            const edge = Math.abs(bigPct - smallPct);
+
+            // Require stronger agreement in mixed/alternating regimes.
+            const threshold =
+                regime === 'LONG RUN' ? 9 :
+                regime === 'SHORT RUN' ? 8 :
+                regime === '1V1 / ALTERNATING' ? 11 :
+                regime === '2V2 / ROTATING' ? 10 : 8;
+
+            let resultSize = 'NEUTRAL';
+            if (edge >= threshold) {
+                resultSize = bigPct > smallPct ? 'BIG' : 'SMALL';
+            }
+
+            // Number ranking.
+            nums.forEach(x => {
+                x.score += x.hits * .09;
+                if (x.recent < 999)
+                    x.score += Math.max(0, .30 - x.recent * .010);
+            });
+
+            let ranked = nums.slice();
+            if (resultSize === 'BIG') ranked = ranked.filter(x => x.n >= 5);
+            if (resultSize === 'SMALL') ranked = ranked.filter(x => x.n <= 4);
+
+            ranked.sort((a, b) => b.score - a.score);
+
+            let top = ranked.slice(0, 2).map(x => x.n);
+            if (top.length < 2) {
+                top = nums.slice()
+                    .sort((a, b) => b.score - a.score)
+                    .slice(0, 2)
+                    .map(x => x.n);
+            }
+
+            periodValueSpan.textContent = nextPeriod;
+
+            if (resultSize === 'BIG') {
+                resIcon.textContent = '🔥';
+                resSize.textContent = 'BIG';
+            } else if (resultSize === 'SMALL') {
+                resIcon.textContent = '❄️';
+                resSize.textContent = 'SMALL';
+            } else {
+                resIcon.textContent = '⚖️';
+                resSize.textContent = 'NEUTRAL';
+            }
+
+            resNum.textContent = top.length ? ` ${top.join(' · ')}` : ' —';
+
+            analyzingState.style.display = 'none';
+            finalResultState.style.display = 'block';
+            finalResultState.classList.remove('pop-anim');
+            void finalResultState.offsetWidth;
+            finalResultState.classList.add('pop-anim');
+
+            console.info('[DARK SENSOR ENGINE]', {
+                nextPeriod,
+                key,
+                regime,
+                currentRun,
+                longestRun,
+                alternationRatio: alternationRatio.toFixed(2),
+                exactMatches: exact.length,
+                bigPct: bigPct.toFixed(1),
+                smallPct: smallPct.toFixed(1),
+                edge: edge.toFixed(1),
+                candidates: top
+            });
+        }
+
+        async function updateHistory() {
+            const rows = await fetchHistory();
+            if (!rows.length) return;
+
+            historyRows = rows.slice(0, 100);
+            const newest = historyRows[0];
+
+            if (newest.period !== lastHistoryIssue) {
+                lastHistoryIssue = newest.period;
+                analyzingState.style.display = 'flex';
+                finalResultState.style.display = 'none';
+
+                // Small delay keeps the original DARK BACK animation.
+                setTimeout(() => renderHistorySummary(historyRows), 700);
+
+                periodValueSpan.style.boxShadow = '0 0 10px #00ff00';
+                setTimeout(() => { periodValueSpan.style.boxShadow = 'none'; }, 1000);
+            }
+        }
+
+        async function fetchGamePeriod() {
+            await updateHistory();
+        }
+
+        startBtn.addEventListener('click', () => {
+            // Initial load happens immediately; subsequent updates poll the real history feed.
+            updateHistory();
+            if (!historyTimer) historyTimer = setInterval(updateHistory, 3000);
+        }, { once: true });
+
+        // Also keep the data fresh if the page remains open.
+        updateHistory();
+    </script>
+</body>
+  </html>
